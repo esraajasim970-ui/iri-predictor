@@ -1,0 +1,117 @@
+{
+ "XGB_FEATS": [
+  "age",
+  "iri",
+  "esal",
+  "kesal",
+  "rate",
+  "iri0",
+  "mat",
+  "t_hot",
+  "precip",
+  "hum",
+  "ac",
+  "base",
+  "sub",
+  "dt"
+ ],
+ "STEP_FEATS": [
+  "age",
+  "iri",
+  "esal",
+  "kesal",
+  "step_dt",
+  "iri0",
+  "mat",
+  "t_hot",
+  "precip",
+  "hum",
+  "hum_na",
+  "ac",
+  "base",
+  "sub"
+ ],
+ "K": 3,
+ "HMAX": 10.0,
+ "hum_median": 67.375,
+ "lstm_hidden": 64,
+ "lstm_drop": 0.1,
+ "monotone": "(0,0,1,1,0,0,0,0,0,0,0,0,0,1)",
+ "input_ranges": {
+  "age": [
+   0.0,
+   5.823408624229979,
+   31.7015742642026
+  ],
+  "iri": [
+   0.3195999979972839,
+   1.1085999965667723,
+   5.537800121307373
+  ],
+  "esal": [
+   0.0,
+   0.7796632443531828,
+   41.321519507186856
+  ],
+  "kesal": [
+   0.0,
+   170.0,
+   5559.0
+  ],
+  "iri0": [
+   0.3304000020027161,
+   0.9625999927520752,
+   4.081799936294556
+  ],
+  "mat": [
+   -1.857142850118024,
+   12.939024366983553,
+   24.290909044670336
+  ],
+  "t_hot": [
+   13.990625083446504,
+   25.146153963529148,
+   35.388235353956034
+  ],
+  "precip": [
+   69.37627150648731,
+   817.7866719563802,
+   1821.928887261285
+  ],
+  "hum": [
+   27.88235294117647,
+   67.375,
+   80.67391304347827
+  ],
+  "ac": [
+   25.4,
+   175.3,
+   614.6
+  ],
+  "base": [
+   0.0,
+   198.1,
+   797.6
+  ],
+  "sub": [
+   0.0,
+   152.4,
+   2489.2
+  ]
+ },
+ "units": {
+  "age": "years",
+  "iri": "m/km",
+  "esal": "million ESAL (cumulative)",
+  "kesal": "thousand ESAL/year",
+  "iri0": "m/km",
+  "mat": "C",
+  "t_hot": "C",
+  "precip": "mm/year",
+  "hum": "%",
+  "ac": "mm",
+  "base": "mm",
+  "sub": "mm"
+ },
+ "author": "Esraa Jassim - Highway and Transportation Department, Mustansiriyah University - Supervisor: Dr. Ahmed Mancy"
+}

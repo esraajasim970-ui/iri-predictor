@@ -1,0 +1,10 @@
+numpy
+pandas
+matplotlib
+xgboost
+torch
+scikit-learn
+joblib
+openpyxl
+python-docx
+pytest

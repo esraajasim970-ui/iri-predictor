@@ -1,0 +1,15 @@
+{
+ "alpha": 0.2,
+ "q_by_horizon": {
+  "short (<=2y)": 0.14711824655532824,
+  "medium (2-5y)": 0.21538056135177608,
+  "long (5-10y)": 0.3474471211433412
+ },
+ "horizon_edges": [
+  0,
+  2,
+  5,
+  10.0
+ ],
+ "note": "interval = prediction +/- q"
+}

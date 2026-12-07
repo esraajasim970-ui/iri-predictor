@@ -1,0 +1,51 @@
+{
+ "FEATS": {
+  "A_no_IRI": [
+   "age",
+   "esal",
+   "kesal",
+   "mat",
+   "t_hot",
+   "precip",
+   "hum",
+   "ac",
+   "base",
+   "sub"
+  ],
+  "A_with_iri0": [
+   "age",
+   "esal",
+   "kesal",
+   "mat",
+   "t_hot",
+   "precip",
+   "hum",
+   "ac",
+   "base",
+   "sub",
+   "iri0"
+  ]
+ },
+ "PARAMS": {
+  "n_estimators": 300,
+  "max_depth": 3,
+  "learning_rate": 0.05,
+  "subsample": 0.8,
+  "colsample_bytree": 0.8,
+  "min_child_weight": 3,
+  "reg_lambda": 5,
+  "tree_method": "hist",
+  "random_state": 42
+ },
+ "cv_section_R2": {
+  "age_only": 0.058,
+  "A_no_IRI": 0.39,
+  "A_with_iri0": 0.751
+ },
+ "cv_section_RMSE": {
+  "age_only": 0.562,
+  "A_no_IRI": 0.452,
+  "A_with_iri0": 0.289
+ },
+ "note": "IRI level model: predicts IRI at a given age. Future ESAL = esal + kesal*dt/1000. Evaluated by 5-fold grouped CV by section."
+}
