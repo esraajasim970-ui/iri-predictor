@@ -31,9 +31,9 @@ The LSTM input scaler is stored as `models/lstm_scaler.json`. `python tools/conv
 
 ## Tests
 ```
-set PYTHONPATH=src
-python -m pytest tests
+python -m pytest
 ```
+The `src` folder is added to the import path by `pytest.ini`.
 
 ## Data
 The LTPP data are public (FHWA InfoPave, Standard Data Release 40) and are not redistributed here.
