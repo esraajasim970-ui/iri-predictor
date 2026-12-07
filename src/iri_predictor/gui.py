@@ -59,7 +59,7 @@ def run_gui():
     except Exception:
         pass
     root = tk.Tk()
-    root.title("IRI Predictor - Esraa Jassim")
+    root.title("IRI Predictor - Esraa Jasim Segar")
     for _d in (getattr(sys, "_MEIPASS", None), app_dir(), os.path.dirname(sys.executable), os.path.dirname(os.path.abspath(__file__))):
         _ico = os.path.join(_d, "app_icon.ico") if _d else None
         if _ico and os.path.exists(_ico):

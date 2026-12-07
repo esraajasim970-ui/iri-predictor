@@ -2,13 +2,13 @@
 
 APP_VERSION = "v12 (December 2026)"
 
-AUTHOR = "Esraa Jassim"
+AUTHOR = "Esraa Jasim Segar"
 DEPT = "Highway and Transportation Department"
 UNIV = "Mustansiriyah University"
 SUPERVISOR = "Supervisor: Dr. Ahmed Mancy"
 AUDIENCE = "A decision-support and learning tool for road agencies, highway engineers and civil engineering students"
 
-IRI_NOW = "Latest measured IRI"      # wording used everywhere in the window (change it here if needed)
+IRI_NOW = "Latest measured IRI"
 
 # key, label, unit, hint
 FIELDS = [
