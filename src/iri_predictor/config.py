@@ -1,6 +1,6 @@
 """Constants, input fields and help texts."""
 
-APP_VERSION = "v13 (December 2026)"
+APP_VERSION = "v13.1 (December 2026)"
 
 AUTHOR = "Esraa Jasim Segar"
 DEPT = "Highway and Transportation Department"
@@ -31,7 +31,7 @@ HELP = {
     "iri0": "IRI measured right after the road was opened or after its last major treatment, in m/km. It is normally recorded at handover.",
     "esal": "Total equivalent standard axle loads (ESAL) since opening, in millions.\nCalculated automatically as annual ESAL x age. Type a number only if you have a measured total (then press Reset to go back to automatic).",
     "kesal": "Average ESAL per year in the design lane, in thousands (300 = 300,000 ESAL per year).\nEstimate it from traffic counts x percentage of trucks x truck factor.",
-    "mat": "Long-term average air temperature of the site over the whole year, in degrees C (nearest weather station, not a forecast). The box is pre-filled with an example value for a hot Iraqi climate; replace it with the value of your site.\nNOTE: the models were trained on North American (LTPP) climates. If your value is outside the training range shown below, the program replaces it with the typical training value, so the forecast does NOT reflect your real climate.",
+    "mat": "Long-term average air temperature of the site over the whole year, in degrees C (nearest weather station, not a forecast). The box is pre-filled with an example value for a hot Iraqi climate; replace it with the value of your site.\nNOTE: the models were trained on North American (LTPP) climates. If your value is outside the training range shown below, the program replaces it with the nearest edge of that range (the closest climate the models have seen), so the forecast does NOT reflect the part of your climate beyond that edge.",
     "t_hot": "Average air temperature of the hottest month (for example July), in degrees C. Pre-filled with an example value for a hot Iraqi climate.\nIf it is above the training range shown below, it is replaced by the top of the training range (the forecast does not see the heat above it).",
     "precip": "Total rainfall per year in mm, long-term average. Pre-filled with an example value for a hot Iraqi climate.\nValues outside the training range shown below are replaced by the nearest edge of that range.",
     "hum": "Average relative humidity in percent. Optional: leave it empty if unknown.",

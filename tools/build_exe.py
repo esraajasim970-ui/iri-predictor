@@ -4,7 +4,7 @@
 Usage (from the repository root):  python tools/build_exe.py
 Requires: pip install pyinstaller
 
-Result: dist/IRI_Predictor_v13/IRI_Predictor_v13.exe with the models folder and the data files the program reads at run time.
+Result: dist/IRI_Predictor_v13_1/IRI_Predictor_v13_1.exe with the models folder and the data files the program reads at run time.
 The build writes only to build/ and dist/ and to a spec file in the repository root.
 """
 import os
@@ -14,7 +14,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARENT = os.path.dirname(ROOT)
-NAME = "IRI_Predictor_v13"
+NAME = "IRI_Predictor_v13_1"
 ENTRY = "run_app.py"
 MODELS = "models"
 RUNTIME_FILES = ["app_icon.ico", "app_icon.png", "iraq_climate_presets.csv"]
@@ -52,7 +52,9 @@ def main():
            "--collect-submodules", "sklearn", "--collect-submodules", "iri_predictor",
            *[a for m in EXCLUDES for a in ("--exclude-module", m)],
            "--hidden-import", "sklearn.preprocessing", "--hidden-import", "mpl_toolkits.mplot3d",
-           "--hidden-import", "openpyxl", "--hidden-import", "joblib"]
+           "--hidden-import", "openpyxl", "--hidden-import", "joblib",
+           "--hidden-import", "matplotlib.backends.backend_pdf", "--hidden-import", "matplotlib.backends.backend_agg",
+           "--hidden-import", "matplotlib.backends.backend_tkagg", "--hidden-import", "docx"]
     print(" ".join(cmd), flush=True)
     if subprocess.call(cmd) != 0:
         sys.exit("PyInstaller failed; see the messages above.")

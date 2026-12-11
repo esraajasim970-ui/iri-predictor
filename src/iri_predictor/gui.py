@@ -6,7 +6,7 @@ import csv
 import numpy as np
 import pandas as pd
 from .config import APP_VERSION, AUDIENCE, AUTHOR, DEPT, FIELDS, HELP, HIGH_IRI, HMIN, IRAQ_FILE, IRI_NOW, OPTIONAL, PRESET_FILE, SCALE_TEXT_INTL, SCALE_TEXT_IRAQ, SITE_DEFAULTS, SUPERVISOR, UNIV
-from .core import CLIMATE_KEYS, app_dir, classify_iri, clip_climate, fmt_range, horizon_class, parse_inputs, range_warnings, to_float
+from .core import default_dir, CLIMATE_KEYS, app_dir, classify_iri, clip_climate, fmt_range, horizon_class, parse_inputs, range_warnings, to_float
 from .model import Predictor
 from .batch import batch_forecast, compare_with_frozen, frozen_at_date, load_climate_presets, load_iraq_rows, prospective_forecast, summarize_comparison, write_batch_template, write_preset_template
 from .calibration import build_local_pairs, local_calibration, local_data_report, save_local_calibration
@@ -466,7 +466,7 @@ def run_gui():
         if "table" not in state:
             messagebox.showinfo("Export", "Press Predict first."); return
         fn = filedialog.asksaveasfilename(defaultextension=".csv", filetypes=[("CSV", "*.csv")],
-                                          initialfile="iri_forecast.csv")
+                                          initialfile="iri_forecast.csv", initialdir=default_dir())
         if not fn: return
         with open(fn, "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
@@ -495,7 +495,7 @@ def run_gui():
     def prospective():
         xl = os.path.join(app_dir(), IRAQ_FILE)
         if not os.path.exists(xl):
-            xl = filedialog.askopenfilename(title="Choose the Iraqi data file (Iraq_calibration_data.xlsx)", filetypes=[("Excel", "*.xlsx")])
+            xl = filedialog.askopenfilename(title="Choose the Iraqi data file (Iraq_calibration_data.xlsx)", filetypes=[("Excel", "*.xlsx")], initialdir=default_dir())
             if not xl: return
         try:
             df = load_iraq_rows(xl); fr = prospective_forecast(P, df)
@@ -521,7 +521,7 @@ def run_gui():
         import datetime
         xl = os.path.join(app_dir(), IRAQ_FILE)
         if not os.path.exists(xl):
-            xl = filedialog.askopenfilename(title="Choose the Iraqi data file with the new measurement", filetypes=[("Excel", "*.xlsx")])
+            xl = filedialog.askopenfilename(title="Choose the Iraqi data file with the new measurement", filetypes=[("Excel", "*.xlsx")], initialdir=default_dir())
             if not xl: return
         fz = filedialog.askopenfilename(title="Choose the frozen forecast CSV", filetypes=[("CSV", "*.csv")],
                                         initialdir=os.path.dirname(xl))
@@ -559,7 +559,7 @@ def run_gui():
     def calibrate():
         xl = os.path.join(app_dir(), IRAQ_FILE)
         if not os.path.exists(xl):
-            xl = filedialog.askopenfilename(title="Choose the local data file (same format as Iraq_calibration_data.xlsx)", filetypes=[("Excel", "*.xlsx")])
+            xl = filedialog.askopenfilename(title="Choose the local data file (same format as Iraq_calibration_data.xlsx)", filetypes=[("Excel", "*.xlsx")], initialdir=default_dir())
             if not xl: return
         try:
             df = load_iraq_rows(xl); pairs = build_local_pairs(P, df)
@@ -586,7 +586,7 @@ def run_gui():
         from tkinter import simpledialog
         import datetime
         fn = filedialog.asksaveasfilename(defaultextension=".iriproj", filetypes=[("IRI project", "*.iriproj")], initialfile="iri_project.iriproj",
-                                          title="Save the project (inputs and results)")
+                                          title="Save the project (inputs and results)", initialdir=default_dir())
         if not fn: return
         title = simpledialog.askstring("Project", "Name or note for this project (optional):", parent=root) or ""
         data = dict(program="IRI Predictor", version=APP_VERSION, saved=datetime.datetime.now().isoformat(timespec="seconds"), title=title,
@@ -604,7 +604,7 @@ def run_gui():
         messagebox.showinfo("Save project", f"Saved:\n{fn}\n\nUse 'Open project' to bring the inputs and the forecast back.")
 
     def open_project():
-        fn = filedialog.askopenfilename(title="Open a project", filetypes=[("IRI project", "*.iriproj"), ("All files", "*.*")])
+        fn = filedialog.askopenfilename(title="Open a project", filetypes=[("IRI project", "*.iriproj"), ("All files", "*.*")], initialdir=default_dir())
         if not fn: return
         try:
             with open(fn, encoding="utf-8") as fh:
@@ -644,7 +644,7 @@ def run_gui():
         if "cur" not in state or "table" not in state:
             messagebox.showinfo("Report", "Press Predict first."); return
         fn = filedialog.asksaveasfilename(defaultextension=".pdf", filetypes=[("PDF (one page)", "*.pdf"), ("Word", "*.docx")],
-                                          initialfile="iri_forecast_report", title="Save the forecast report")
+                                          initialfile="iri_forecast_report", title="Save the forecast report", initialdir=default_dir())
         if not fn: return
         from tkinter import simpledialog
         title = simpledialog.askstring("Report", "Road / section name for the heading (optional):", parent=root) or ""
@@ -704,7 +704,7 @@ def run_gui():
 
     def batch_template():
         fn = filedialog.asksaveasfilename(defaultextension=".xlsx", filetypes=[("Excel", "*.xlsx")], initialfile="batch_forecast_template.xlsx",
-                                          title="Save the batch template")
+                                          title="Save the batch template", initialdir=default_dir())
         if not fn: return
         try:
             write_batch_template(fn)
@@ -714,7 +714,7 @@ def run_gui():
 
     def batch_run():
         import datetime
-        src = filedialog.askopenfilename(title="Choose the Excel or CSV file with the sections", filetypes=[("Excel or CSV", "*.xlsx *.xls *.csv")])
+        src = filedialog.askopenfilename(title="Choose the Excel or CSV file with the sections", filetypes=[("Excel or CSV", "*.xlsx *.xls *.csv")], initialdir=default_dir())
         if not src: return
         try:
             if src.lower().endswith(".csv"):

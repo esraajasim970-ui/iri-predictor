@@ -127,6 +127,12 @@ def fmt_range(v):
 def horizon_class(h):
     return "short-term" if h <= 2 else ("medium-term" if h <= 5 else "long-term")
 
+def default_dir():
+    """Folder offered first by the open and save dialogs: the user's Documents folder (the home folder if it does not exist).
+    Without it, Windows may offer the start folder of the program, which can be a system folder where files cannot be saved."""
+    docs = os.path.join(os.path.expanduser("~"), "Documents")
+    return docs if os.path.isdir(docs) else os.path.expanduser("~")
+
 def app_dir():
     if getattr(sys, "frozen", False):
         return os.path.dirname(sys.executable)
