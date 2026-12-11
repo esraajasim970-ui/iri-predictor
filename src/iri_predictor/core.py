@@ -99,10 +99,10 @@ def range_warnings(cur, ranges):
 CLIMATE_KEYS = ("mat", "t_hot", "precip", "hum")
 
 def clip_climate(cur, ranges):
-    """Trees cannot extrapolate, and the edge of the LTPP range (the hottest sections) behaves like a cliff.
-    A climate input outside the LTPP range is therefore replaced by the LTPP MEDIAN before it is given to the models,
-    so that the climate does not push the forecast; local calibration must supply the real local effect.
-    Returns (new_cur, list_of_notes)."""
+    """Trees cannot extrapolate: beyond the LTPP range the forecast stays at the value of the range edge.
+    A climate input outside the LTPP range is therefore replaced by the nearest edge of that range (the closest climate the
+    models have seen) before it is given to the models; the effect of the part beyond the edge is not in the forecast and
+    local calibration must supply it. Returns (new_cur, list_of_notes)."""
     new, notes = dict(cur), []
     for k in CLIMATE_KEYS:
         v = cur.get(k)
@@ -110,8 +110,8 @@ def clip_climate(cur, ranges):
             continue
         lo, med, hi = ranges[k]
         if v > hi or v < lo:
-            new[k] = med
-            notes.append(f"{k} {v:g} -> LTPP median {med:.3g}")
+            new[k] = hi if v > hi else lo
+            notes.append(f"{k} {v:g} -> LTPP {'maximum' if v > hi else 'minimum'} {new[k]:.3g}")
     return new, notes
 
 def fmt_range(v):

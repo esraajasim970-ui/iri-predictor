@@ -27,8 +27,9 @@ def test_reference_forecast_at_five_years(predictor):
     cur, hist, horizon = _default_case()
     cur, _ = core.clip_climate(cur, predictor.ranges)
     out = predictor.predict(cur, hist, dts=[horizon])
-    assert round(float(out.XGBoost.iloc[0]), 2) == 1.32
-    assert round(float(out.LSTM.iloc[0]), 2) == 1.37
+    # climate outside the LTPP range is replaced by the nearest edge of the range (mat 27.4 -> 24.3, t_hot 40 -> 35.4)
+    assert round(float(out.XGBoost.iloc[0]), 2) == 1.30
+    assert round(float(out.LSTM.iloc[0]), 2) == 1.36
 
 
 def test_forecast_does_not_decrease_with_horizon(predictor):

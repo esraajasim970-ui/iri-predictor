@@ -386,8 +386,8 @@ def run_gui():
         if warns:
             msg += "\nWARNING - extrapolation (less reliable): " + "; ".join(warns)
         if clipped:
-            msg += ("\nThese climate inputs are outside the LTPP range, so the models used typical LTPP values instead (" + "; ".join(clipped) +
-                    "), because tree models cannot extrapolate. The effect of this extra heat is NOT in the forecast and could not be validated with LTPP data.")
+            msg += ("\nThese climate inputs are outside the LTPP range, so the models used the nearest edge of the LTPP range instead (" + "; ".join(clipped) +
+                    "), because tree models cannot extrapolate. The effect of the part beyond the edge is NOT in the forecast and could not be validated with LTPP data.")
         status.config(text=msg, foreground="#a15c00" if (warns or "HOT-CLIMATE NOTE" in msg or "AGE NOTE" in msg or "HIGH-IRI" in msg) else "black")
         try:
             road_update(cur, float(cur["iri"]) if known else float(cur["iri_est"]), float(pt.XGBoost), h, known)
@@ -515,7 +515,7 @@ def run_gui():
             f"Mean forecast change after 5 years: {(h5.XGBoost - h5.iri_start).mean():+.2f} m/km.\n"
             f"Condition at 5 years (XGBoost), Roads and Bridges Directorate scale: {cnt}\n"
             f"Condition at 5 years (XGBoost), FHWA scale (23 CFR 490.313): {cnt_f}\n\n"
-            f"Uncalibrated LTPP model (climate outside the LTPP range replaced by the LTPP median).")
+            f"Uncalibrated LTPP model (climate outside the LTPP range replaced by the nearest edge of the range).")
 
     def compare():
         import datetime

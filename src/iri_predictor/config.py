@@ -1,6 +1,6 @@
 """Constants, input fields and help texts."""
 
-APP_VERSION = "v12 (December 2026)"
+APP_VERSION = "v13 (December 2026)"
 
 AUTHOR = "Esraa Jasim Segar"
 DEPT = "Highway and Transportation Department"
@@ -32,8 +32,8 @@ HELP = {
     "esal": "Total equivalent standard axle loads (ESAL) since opening, in millions.\nCalculated automatically as annual ESAL x age. Type a number only if you have a measured total (then press Reset to go back to automatic).",
     "kesal": "Average ESAL per year in the design lane, in thousands (300 = 300,000 ESAL per year).\nEstimate it from traffic counts x percentage of trucks x truck factor.",
     "mat": "Long-term average air temperature of the site over the whole year, in degrees C (nearest weather station, not a forecast). The box is pre-filled with an example value for a hot Iraqi climate; replace it with the value of your site.\nNOTE: the models were trained on North American (LTPP) climates. If your value is outside the training range shown below, the program replaces it with the typical training value, so the forecast does NOT reflect your real climate.",
-    "t_hot": "Average air temperature of the hottest month (for example July), in degrees C. Pre-filled with an example value for a hot Iraqi climate.\nIf it is above the training range shown below, it is replaced by the typical training value (the forecast does not see the extra heat).",
-    "precip": "Total rainfall per year in mm, long-term average. Pre-filled with an example value for a hot Iraqi climate.\nValues outside the training range shown below are replaced by the typical training value.",
+    "t_hot": "Average air temperature of the hottest month (for example July), in degrees C. Pre-filled with an example value for a hot Iraqi climate.\nIf it is above the training range shown below, it is replaced by the top of the training range (the forecast does not see the heat above it).",
+    "precip": "Total rainfall per year in mm, long-term average. Pre-filled with an example value for a hot Iraqi climate.\nValues outside the training range shown below are replaced by the nearest edge of that range.",
     "hum": "Average relative humidity in percent. Optional: leave it empty if unknown.",
     "ac": "Total thickness of the asphalt layers (wearing + binder + asphalt base) in mm.",
     "base": "Thickness of the unbound or stabilised base layer under the asphalt, in mm.",
@@ -61,7 +61,7 @@ HELP = {
     "save_proj": "Save the inputs (and the last forecast) to a .iriproj file, so you can come back to this section later.",
     "open_proj": "Open a saved .iriproj file: the boxes are filled again and the forecast is recomputed.",
     "report": "Save a report of the current forecast: PDF (always one A4 page) or Word. It has the inputs, the result, the forecast curve, the SHAP chart and a short explanation. Press Predict first.",
-    "city": "Fills the three climate boxes (and humidity if given) from the file iraq_climate_presets.csv next to the program. Rows with blank values are ignored; add your own cities and their sources in that file (open it with Excel).",
+    "city": "Fills the three climate boxes and humidity from the file iraq_climate_presets.csv next to the program. The file holds station values of the Iraqi Meteorological Organization and Seismology (2010-2025; Basra 2022-2025) after quality control, with a quality class for each city. Most Iraqi stations are hotter in the hottest month than any LTPP section, so the program reports these inputs as outside the training range. Rows with blank values are ignored; add your own cities and their sources in that file (open it with Excel).",
 }
 
 OPTIONAL = {"hum", "esal"}
@@ -86,7 +86,14 @@ SITE_DEFAULTS = {"mat": 27.4, "t_hot": 40.0, "precip": 159.0}
 
 # ------------------------------------------------- climate presets (cities) and batch forecast from a table
 PRESET_FILE = "iraq_climate_presets.csv"
-PRESET_CITIES = ["Baghdad", "Basra", "Mosul", "Erbil", "Najaf", "Karbala", "Kirkuk", "Nasiriyah", "Amarah", "Ramadi", "Samawah", "Diwaniyah"]
+# Station values (2010-2025; Basra 2022-2025) after quality control (WMO-No. 100, 1203), using the LTPP definitions:
+# mat = mean annual temperature, t_hot = mean temperature of the hottest month, precip = annual rainfall, hum = mean relative humidity.
+# Class (temperature/rainfall/humidity): A = every month observed in at least 80% of the years, B = at least 50%, C = less or short record,
+# D = mean temperature derived from the maximum and minimum.
+PRESET_SOURCE = "Iraqi Meteorological Organization and Seismology, monthly data 2010-2025, quality-controlled and gap-filled"
+PRESET_SOURCE_BASRA = "Iraqi Meteorological Organization and Seismology, daily data 2022-2025 (Basra Al-Hussein), quality-controlled"
+PRESET_DATA = [('Baghdad', 24.4, 37.2, 152.1, 41.1, 'A/A/A'), ('Basra', 28.0, 40.4, 119.2, 37.9, 'C/C/C'), ('Hilla', 24.2, 36.3, 115.8, 45.1, 'A/A/A'), ('Karbala', 25.6, 38.9, 100.7, 42.2, 'A/A/A'), ('Haditha', 22.8, 35.8, 110.8, 46.6, 'B/A/B'), ('Ramadi', 24.3, 37.3, 107.6, 44.7, 'B/A/B'), ('Tikrit', 24.1, 38.1, 169.5, 41.5, 'C/A/C'), ('Khalis', 23.5, 36.6, 180.6, 44.3, 'C/A/C'), ('Heet', 23.4, 37.0, 108.8, 41.7, 'C/B/C'), ('Rutba', 21.1, 33.3, 109.8, 40.3, 'C/A/C'), ('Nukhaib', 23.7, 36.3, 89.2, 44.0, 'D/B/C')]
+PRESET_CITIES = [r[0] for r in PRESET_DATA] + ['Mosul', 'Erbil', 'Najaf', 'Kirkuk', 'Nasiriyah', 'Amarah', 'Samawah', 'Diwaniyah']
 
 BATCH_COLS = ["section_id", "city", "age", "iri", "iri0", "kesal", "esal", "mat", "t_hot", "precip", "hum", "ac", "base", "sub", "horizon"]
 BATCH_NOTES = {

@@ -10,6 +10,7 @@ a monotone-constrained XGBoost model with an 80% split-conformal prediction rang
 - SHAP explanation of each forecast and a table of the stability of the importance ranking.
 - Warnings for inputs outside the training range, for hot climates and for long ages.
 - Scenario comparison, batch forecasting from Excel, saved projects, PDF and Word reports.
+- Climate presets for 11 Iraqi cities from quality-controlled station data of the Iraqi Meteorological Organization and Seismology (2010-2025; Basra 2022-2025), with a quality class for each city.
 - A local-calibration procedure with a pre-specified decision rule, and a prospective-forecast log.
 - A Validity window that reports the gain over "no change" under different validation tests.
 

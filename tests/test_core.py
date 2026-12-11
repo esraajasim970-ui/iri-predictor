@@ -48,9 +48,12 @@ def test_range_warnings_flags_value_outside_training_range():
     assert len(out) == 1
 
 
-def test_clip_climate_replaces_value_outside_range_by_median():
-    new, notes = core.clip_climate({"t_hot": 40.0}, {"t_hot": (13.9, 24.5, 35.5)})
-    assert new["t_hot"] == 24.5 and notes
+def test_clip_climate_replaces_value_outside_range_by_nearest_edge():
+    rng = {"t_hot": (13.9, 24.5, 35.5), "precip": (69.4, 817.8, 1821.9)}
+    new, notes = core.clip_climate({"t_hot": 40.0, "precip": 50.0}, rng)
+    assert new["t_hot"] == 35.5 and new["precip"] == 69.4 and len(notes) == 2
+    new, notes = core.clip_climate({"t_hot": 30.0}, rng)
+    assert new["t_hot"] == 30.0 and not notes
 
 
 def test_standard_scaler_json_matches_manual_standardisation():

@@ -3,19 +3,21 @@ import os
 import csv
 import numpy as np
 import pandas as pd
-from .config import BATCH_COLS, BATCH_NOTES, FIELDS, HIGH_IRI, PRESET_CITIES, PROSPECTIVE_HORIZONS, SITE_DEFAULTS
+from .config import BATCH_COLS, BATCH_NOTES, FIELDS, HIGH_IRI, PRESET_CITIES, PRESET_DATA, PRESET_SOURCE, PRESET_SOURCE_BASRA, PROSPECTIVE_HORIZONS, SITE_DEFAULTS
 from .core import CLIMATE_KEYS, classify_iri, clip_climate, parse_inputs, range_warnings
 
 def write_preset_template(path):
-    """Create the climate-presets file (only if it does not exist). Rows with a blank value are ignored by the program,
-    so the file can be filled city by city. 'source' is free text for the origin of the numbers."""
+    """Create the climate-presets file (only if it does not exist) with the station values of PRESET_DATA and blank rows for other
+    cities. Rows with a blank value are ignored by the program, so the file can be filled city by city. 'source' is free text for the origin of the numbers."""
     if os.path.exists(path):
         return False
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["city", "mat", "t_hot", "precip", "hum", "source"])
-        w.writerow(["Example hot climate (program default)", SITE_DEFAULTS["mat"], SITE_DEFAULTS["t_hot"], SITE_DEFAULTS["precip"], "", "example values of the program"])
-        for c in PRESET_CITIES:
+        for city, mat, t_hot, precip, hum, cls in PRESET_DATA:
+            src = PRESET_SOURCE_BASRA if city == "Basra" else PRESET_SOURCE
+            w.writerow([city, mat, t_hot, precip, hum, f"{src}; class T/P/RH {cls}"])
+        for c in PRESET_CITIES[len(PRESET_DATA):]:
             w.writerow([c, "", "", "", "", ""])
     return True
 
@@ -46,7 +48,7 @@ def write_batch_template(path):
 
 def batch_forecast(P, df, presets=None, default_h=5.0, floor=True):
     """One forecast per row of df (columns as in BATCH_COLS). Same rules as the Forecast tab: range warnings, climate outside the
-    LTPP range replaced by the LTPP median, no value below the latest IRI when floor is True. Returns a DataFrame with one row per input row."""
+    LTPP range replaced by the nearest edge of the LTPP range, no value below the latest IRI when floor is True. Returns a DataFrame with one row per input row."""
     presets = presets or {}
     low = {k.lower(): v for k, v in presets.items()}
     df = df.copy(); df.columns = [str(c).strip().lower() for c in df.columns]
@@ -86,7 +88,7 @@ def batch_forecast(P, df, presets=None, default_h=5.0, floor=True):
         except Exception as e:
             rows.append(dict(section_id=sid, city=city, status=f"ERROR: {type(e).__name__}: {e}")); continue
         if warns: notes.append("outside training range: " + "; ".join(warns))
-        if clipped: notes.append("climate replaced by LTPP median: " + "; ".join(clipped))
+        if clipped: notes.append("climate replaced by the nearest LTPP edge: " + "; ".join(clipped))
         if not known: notes.append("no measured IRI: level model, LOW reliability")
         if known and cur["iri"] > HIGH_IRI: notes.append("IRI above 99% of training data")
         rows.append(dict(section_id=sid, city=city, mode="known IRI" if known else "estimated (no IRI)", age=cur_user["age"], horizon_years=h,
@@ -111,7 +113,7 @@ def row_to_cur(r):
 
 def prospective_forecast(P, df, horizons=PROSPECTIVE_HORIZONS):
     """Frozen forecast from the FIRST measurement of every section, with the uncalibrated LTPP model.
-    Climate outside the LTPP range is replaced by the LTPP median (same rule as the main window)."""
+    Climate outside the LTPP range is replaced by the nearest edge of the LTPP range (same rule as the main window)."""
     rows = []
     first = df.sort_values("date").groupby("section_id", as_index=False).first()
     for _, r in first.iterrows():

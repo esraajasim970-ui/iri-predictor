@@ -110,7 +110,7 @@ LESSONS = [
              "This is why a stiffer binder grade is chosen for hot regions.",
          data="UNCLEAR: the model shows a rise above about 27 C, but the direct comparison in the data pointed the other way, so the data do not confirm it.",
          limits="The LTPP range ends at about 35 C, but an Iraqi summer month is hotter (the example values in this program use 40 C). "
-                "Outside the range the program replaces the value by the LTPP median, so the model does not see the extra heat. "
+                "Outside the range the program replaces the value by the edge of the LTPP range (about 35.4 C), so the model does not see the heat above it. "
                 "For hot roads this lesson comes from engineering knowledge, not from these data."),
     dict(key="drain", title="Drainage quality (not a model input)", xlabel="", unit="",
          eng="Water is the main enemy of a pavement. A wet base and subgrade lose stiffness, so the asphalt flexes more under every wheel; water pushed by traffic carries fines out of the base "
@@ -175,8 +175,8 @@ def guide_blocks():
                  "the 80% range, and any warnings.\n"
                  "The shaded band is an 80% prediction range (split conformal, from cross-validation on unseen sections). It widens with the horizon."),
            ("h2", "Warnings you may see"),
-           ("", "Extrapolation / climate: if a climate value is outside the range of the LTPP training data, the program replaces it with the LTPP median before "
-                "running the models, because tree models cannot extrapolate. The forecast then does NOT include the effect of the extra heat.\n"
+           ("", "Extrapolation / climate: if a climate value is outside the range of the LTPP training data, the program replaces it with the nearest edge of that range before "
+                "running the models, because tree models cannot extrapolate. The forecast then does NOT include the effect of the part beyond the edge (for example the heat above about 35.4 C).\n"
                 "Age note: few LTPP sections are older than about 11 years, so forecasts beyond that age are less reliable and the curve is flat.\n"
                 "Hot-climate note: in the hot-climate hold-out test the model improved on 'no change' by only about 1%, so for hot sites treat the forecast as a rough trend."),
            ("h2", "Condition classes"),

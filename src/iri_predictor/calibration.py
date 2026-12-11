@@ -13,7 +13,7 @@ LOCAL_MIN_GAIN = 5.0          # a method is called supported only if it beats th
 
 def build_local_pairs(P, df):
     """All pairs of measurements (start, later) of the same section, 0.25 to HMAX years apart, as rows of model features plus the observed change.
-    Climate outside the LTPP range is replaced by the LTPP median (same rule as the main window). Weight of a pair = 1/sqrt(pairs of its section)."""
+    Climate outside the LTPP range is replaced by the nearest edge of the LTPP range (same rule as the main window). Weight of a pair = 1/sqrt(pairs of its section)."""
     parts = []
     for sid, g in df.sort_values("date").groupby("section_id"):
         g = g.reset_index(drop=True); pr = []
